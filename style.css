@@ -1,0 +1,86 @@
+/* Custom Properties */
+:root {
+    --bg-color: #0a0a0a;
+    --card-bg: #1a1a1a;
+    --text-primary: #f5f5f5;
+    --text-secondary: #a0a0a0;
+    --accent: #3b82f6;
+    --gap: 1rem;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family:  "Playwrite NZ Basic", cursive;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.header p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Masonry Layout */
+.gallery {
+    column-count: 3;
+    column-gap: var(--gap);
+}
+
+.gallery-item {
+    background-color: var(--card-bg);
+    margin-bottom: var(--gap);
+    break-inside: avoid;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: grayscale(20%);
+    transition: filter 0.3s ease;
+}
+
+/* Interaction */
+.gallery-item:hover {
+    transform: translateY(-4px);
+    outline: 1px solid var(--accent);
+}
+
+.gallery-item:hover img {
+    filter: grayscale(0%);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+    .gallery { column-count: 2; }
+}
+
+@media (max-width: 600px) {
+    .gallery { column-count: 1; }
+}
